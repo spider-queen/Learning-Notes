@@ -497,5 +497,34 @@ func main() {
 }
 ```
 
+**判断键是否存在**
+
+访问不存在的键会返回零值。
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    userAge := map[string]int{
+        "Alice": 25,
+        "Bob":   30,
+    }
+    
+    // 使用两个变量接收返回值
+    age, exists := userAge["Tom"]
+    if exists {
+        fmt.Printf("Tom的年龄是：%d\n", age)
+    } else {
+        fmt.Println("Tom不在map中")
+    }
+}
+```
+
+**Map的嵌套**
+
+Map的值可以是Map，形成嵌套结构。
+
 
 
