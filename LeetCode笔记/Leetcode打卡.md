@@ -4760,3 +4760,18 @@ from World
 where area >= 3000000 or population >= 25000000;
 ```
 
+##### 1.4 文章浏览I
+
+- 题目链接：[1148. 文章浏览 I](https://leetcode.cn/problems/article-views-i/)
+- 代码：
+
+```mysql
+select distinct author_id as id
+from Views
+where author_id = viewer_id
+order by id;
+```
+
+> - DISTINCT 去重
+> - ORDER BY 排序
+
