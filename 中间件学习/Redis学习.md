@@ -57,13 +57,70 @@ docker exec -it redis redis-cli		# 进入redis客户端
 
 ---
 
-- **Redis常见命令 - 数据结构**
+- **Redis命令 - 数据结构**
 
 ![image-20261224183037170](./assets/image-20261224183037170.png)
 
 
 
-- **Redis常见命令 - 通用命令**
+- **Redis命令 - 通用命令**
 
 ![image-20261224184211938](./assets/image-20261224184211938.png)
 
+
+
+- **Redis命令 - String类型**
+
+![image-20261224201523756](./assets/image-20261224201523756.png)
+
+常见命令如下：
+
+![image-20261224202254997](./assets/image-20261224202254997.png)
+
+
+
+- **Redis命令 - Key的层级**
+
+<img src="./assets/image-20261224202927006.png" alt="image-20261224202927006" style="zoom:67%;" />
+
+举例：
+
+```
+Key设置为： heima:user:1 / heima:product:1
+```
+
+
+
+- **Redis命令 - Hash类型**
+
+![image-20261224203257278](./assets/image-20261224203257278.png)
+
+![image-20261224203715091](./assets/image-20261224203715091.png)
+
+】
+
+
+
+- **Redis命令 - List类型**
+
+![image-20261224204022792](./assets/image-20261224204022792.png)
+
+![image-20261224204046071](./assets/image-20261224204046071.png)
+
+
+
+- **Redis命令 - Set类型**
+
+![image-20261224204852363](./assets/image-20261224204852363.png)
+
+<img src="./assets/image-20261224205419262.png" alt="image-20261224205419262" style="zoom:67%;" />
+
+】
+
+
+
+**Redis命令 - SortedSet类型**
+
+![image-20261224205609815](./assets/image-20261224205609815.png)
+
+![image-20261224205637346](./assets/image-20261224205637346.png)
