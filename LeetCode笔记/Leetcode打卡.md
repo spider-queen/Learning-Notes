@@ -709,6 +709,54 @@ class Solution:
             q = q.next if q else headA
         # 若相交，指针位于交点，否则指针指向None
         return p
+    
+# ACM 格式代码
+import sys
+input = sys.stdin.readline
+
+# 定义链表节点
+class ListNode:
+    def __init__(self, val):
+        self.val = val
+        self.next = None
+    
+# 构造链表，将尾部连接到公共链表（头插法）
+def build(nums, head = None):
+    for x in reversed(nums):
+        node = ListNode(x)
+        node.next = head
+        head = node
+    
+    return head
+
+def getIntersectionNode(headA, headB):
+    p, q = headA, headB
+    
+    while p is not q:
+        p = p.next if p else headB
+        q = q.next if q else headA
+    
+    return p
+    
+def main():
+    a, b, c = map(int, input().split())
+    
+    A = list(map(int, input().split()))
+    B = list(map(int, input().split()))
+    C = list(map(int, input().split()))
+    
+    # 构造公共链表
+    common = build(C)
+    
+    headA = build(A, common)
+    headB = build(B, common)
+    
+    ans = getIntersectionNode(headA, headB)
+    
+    print(ans.val if ans else -1)
+    
+if __name__ == "__main__":
+    main()
 ```
 
 ---
@@ -769,47 +817,58 @@ from bisect import insort, bisect_left
 import heapq
 input = lambda: sys.stdin.readline().strip()
 sys.setrecursionlimit(100000)
+
+import sys
+input = sys.stdin.readline
+
+# 定义链表节点
 class ListNode:
     def __init__(self, val = 0, next = None):
         self.val = val
         self.next = next
-
+        
+# 构建链表（尾插法）
 def build_list(nums):
-    if not nums:
-        return None
-    head = ListNode(nums[0])
-    cur = head
-    for x in nums[1:]:
+    dummy = ListNode()
+    cur = dummy
+    
+    for x in nums:
         cur.next = ListNode(x)
         cur = cur.next
-    return head
+    
+    return dummy.next
 
+# 反转链表
 def reverse_list(head):
-    prev = None
-    cur = head
+    pre, cur = None, head
+    
     while cur:
         nxt = cur.next
-        cur.next = prev
-        prev = cur
+        cur.next = pre
+        pre = cur
         cur = nxt
-    return prev
+    
+    return pre
 
+# 输出链表
 def output(head):
     vals = []
-    cur = head
-    while cur:
-        vals.append(str(cur.val))
-        cur = cur.next
+    
+    while head:
+        vals.append(str(head.val))
+        head = head.next
+    
     return ' '.join(vals)
 
 def solve():
     line = input()
     if not line:
         return 
+    
     nums = list(map(int, line.split()))
     head = build_list(nums)
-    head2 = reverse_list(head)
-    print(output(head2))
+    head = reverse_list(head)
+    print(output(head))
 
 if __name__ == "__main__":
     solve()
@@ -867,53 +926,68 @@ from bisect import insort, bisect_left
 import heapq
 input = lambda: sys.stdin.readline().strip()
 sys.setrecursionlimit(100000)
+
+import sys
+input = sys.stdin.readline
+
+# 定义链表节点
 class ListNode:
     def __init__(self, val = 0, next = None):
         self.val = val
         self.next = next
-
+        
+# 构建链表（尾插法）
 def build_list(nums):
-    if not nums:
-        return None
-    head = ListNode(nums[0])
-    cur = head
-    for x in nums[1:]:
+    dummy = ListNode()
+    cur = dummy
+    
+    for x in nums:
         cur.next = ListNode(x)
         cur = cur.next
-    return head
+    
+    return dummy.next
 
-def midNode(head):
+# 找到链表中点
+def mid_node(head):
     slow = fast = head
+    
     while fast and fast.next:
         slow = slow.next
         fast = fast.next.next
     return slow
-
-def reverseList(head):
-    prev = None
+    
+# 反转链表
+def reverse_list(head):
+    pre = None
     cur = head
+    
     while cur:
         nxt = cur.next
-        cur.next = prev
-        prev = cur
+        cur.next = pre
+        pre = cur
         cur = nxt
-    return prev
-
-def ishuiwen(head):
-    mid = midNode(head)
-    head2 = reverseList(mid)
+    
+    return pre
+# 判断回文链表
+def is_palindrome(head):
+    mid = mid_node(head)
+    head2 = reverse_list(mid)   # 反转后半段链表
+    
+    # 依次比较对应节点的值
     while head2:
         if head.val != head2.val:
             return False
+        
         head = head.next
         head2 = head2.next
+    
     return True
-
+    
 def solve():
     nums = list(map(int, input().split()))
     head = build_list(nums)
-    res = ishuiwen(head)
-    print("true" if res else "false")
+    
+    print("true" if is_palindrome(head) else "false")
 
 if __name__ == "__main__":
     solve()
@@ -985,6 +1059,76 @@ class Solution:
                     head = head.next
                 return slow
         return None
+    
+# ACM格式
+import sys
+input = sys.stdin.readline
+
+# 定义链表节点
+class ListNode:
+    def __init__(self, val = 0, next = None):
+        self.val = val
+        self.next = next
+        
+# 构建可能带环的链表
+def build_list(nums, pos):
+    dummy = ListNode()
+    cur = dummy
+    entry = None
+    
+    for i, x in enumerate(nums):
+        cur.next = ListNode(x)
+        cur = cur.next
+        
+        if i == pos:
+            entry = cur     # 记录环入口节点
+    
+    cur.next = entry        # 尾节点连接环入口
+    
+    return dummy.next
+
+def has_cycle(head):
+    slow = fast = head
+
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+        if slow is fast:
+            return True
+
+    return False
+
+def detect_cycle(head):
+    slow = fast = head
+    
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        
+        if slow is fast:
+            while slow is not head:
+                slow = slow.next
+                head = head.next
+            return slow
+            
+    return None
+
+def solve():
+    nums = list(map(int, input().split()))
+    pos = int(input())
+    
+    head = build_list(nums, pos)
+    
+    # 环形链表
+    print("true" if has_cycle(head) else "false")
+
+    # 环形链表2
+    entry = detect_cycle(head)
+    print(entry.val if entry else -1)
+
+if __name__ == "__main__":
+    solve()
 ```
 
 ---
