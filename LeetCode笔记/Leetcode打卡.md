@@ -1180,6 +1180,83 @@ class Solution:
             return list1
         list2.next = self.mergeTwoLists(list1, list2.next)
         return list2
+
+# ACM格式代码
+import sys
+input = sys.stdin.readline
+
+# 定义链表节点
+class ListNode:
+    def __init__(self, val = 0, next = None):
+        self.val = val
+        self.next = next
+        
+# 构建可能带环的链表
+def build_list(nums):
+    dummy = ListNode()
+    cur = dummy
+    entry = None
+    
+    for x in nums:
+        cur.next = ListNode(x)
+        cur = cur.next
+    
+    return dummy.next
+
+# 迭代（尾插法构造）
+def merge_list(list1, list2):
+    dummy = ListNode()
+    cur = dummy
+    
+    while list1 and list2:
+        if list1.val < list2.val:
+            cur.next = list1
+            list1 = list1.next
+        else:
+            cur.next = list2
+            list2 = list2.next
+            
+        cur = cur.next
+    
+    cur.next = list1 or list2       # 拼接剩余链表
+    
+    return dummy.next
+
+# 递归（头插法构造）
+def merge_list2(list1, list2):
+    if list1 is None:
+        return list2
+    if list2 is None:
+        return list1
+    
+    if list1.val < list2.val:
+        list1.next = merge_list2(list1.next, list2)
+        return list1
+    else:
+        list2.next = merge_list2(list1, list2.next)
+        return list2
+
+# 输出链表
+def output(head):
+    vals = []
+    while head:
+        vals.append(str(head.val))
+        head = head.next
+    
+    return " ".join(vals)
+
+def solve():
+    nums1 = list(map(int, input().split()))
+    nums2 = list(map(int, input().split()))
+    
+    head1 = build_list(nums1)
+    head2 = build_list(nums2)
+    
+    head = merge_list(head1, head2)
+    print(output(head))
+
+if __name__ == "__main__":
+    solve()
 ```
 
 ---
@@ -1235,6 +1312,91 @@ class Solution:
             l2 = l2.next
         # s除以10的余数为当前节点值，商为进位
         return ListNode(s % 10, self.addTwoNumbers(l1, l2, s // 10))
+    
+# ACM格式代码
+import sys
+input = sys.stdin.readline
+
+# 定义链表节点
+class ListNode:
+    def __init__(self, val = 0, next = None):
+        self.val = val
+        self.next = next
+        
+# 构建可能带环的链表
+def build_list(nums):
+    dummy = ListNode()
+    cur = dummy
+    entry = None
+    
+    for x in nums:
+        cur.next = ListNode(x)
+        cur = cur.next
+    
+    return dummy.next
+
+# 方法一：迭代法
+def add_two_numbers(l1, l2):
+    dummy = ListNode()
+    cur = dummy
+    carry = 0
+
+    while l1 or l2 or carry:
+        s = carry              # 加上上一轮的进位
+
+        if l1:
+            s += l1.val
+            l1 = l1.next
+
+        if l2:
+            s += l2.val
+            l2 = l2.next
+
+        cur.next = ListNode(s % 10)  # 当前数位
+        carry = s // 10              # 新的进位
+        cur = cur.next
+
+    return dummy.next
+
+# 递归法
+def add_two_numbers2(l1, l2, carry = 0):
+    if l1 is None and l2 is None and carry == 0:
+        return None
+    
+    s = carry
+    if l1:
+        s += l1.val
+        l1 = l1.next
+    if l2:
+        s += l2.val
+        l2 = l2.next
+        
+    node = ListNode(s % 10)
+    node.next = add_two_numbers2(l1, l2, s // 10)
+    
+    return node
+
+# 输出链表
+def output(head):
+    vals = []
+    while head:
+        vals.append(str(head.val))
+        head = head.next
+    
+    return " ".join(vals)
+
+def solve():
+    nums1 = list(map(int, input().split()))
+    nums2 = list(map(int, input().split()))
+    
+    head1 = build_list(nums1)
+    head2 = build_list(nums2)
+    
+    head = add_two_numbers(head1, head2)
+    print(output(head))
+
+if __name__ == "__main__":
+    solve()
 ```
 
 ---
