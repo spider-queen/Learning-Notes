@@ -57,6 +57,10 @@ docker exec -it redis redis-cli		# 进入redis客户端
 
 ---
 
+
+
+#### 1.2 Redis命令
+
 - **Redis命令 - 数据结构**
 
 ![image-20261224183037170](./assets/image-20261224183037170.png)
@@ -124,3 +128,66 @@ Key设置为： heima:user:1 / heima:product:1
 ![image-20261224205609815](./assets/image-20261224205609815.png)
 
 ![image-20261224205637346](./assets/image-20261224205637346.png)
+
+---
+
+
+
+#### 1.3 Redis的Java客户端
+
+- **客户端对比**
+
+主要是以下三种客户端：
+
+![image-20261229160905301](./assets/image-20261229160905301.png)
+
+> Spring Data Redis相当于一个API，底层由Jedis和lettuce实现，所以后期直接学这个就等于学了这2个
+
+
+
+- **Jedis快速入门**
+
+<img src="./assets/image-20261229171010987.png" alt="image-20261229171010987" style="zoom:67%;" />
+
+- **Jedis连接池**
+
+![image-20261229172005840](./assets/image-20261229172005840.png)
+
+<img src="./assets/image-20261229172106007.png" alt="image-20261229172106007" style="zoom:67%;" />
+
+
+
+- **认识Spring Data Redis**
+
+![image-20261229172454222](./assets/image-20261229172454222.png)
+
+![image-20261229172752039](./assets/image-20261229172752039.png)
+
+<img src="./assets/image-20261229173710545.png" alt="image-20261229173710545" style="zoom:67%;" />
+
+
+
+- **RedisTemplate的RedisSerializer**
+
+![image-20261229174852085](./assets/image-20261229174852085.png)
+
+![image-20261229175107549](./assets/image-20261229175107549.png)
+
+
+
+- **StringRedisTemplate**
+
+![image-20261229180226536](./assets/image-20261229180226536.png)
+
+![image-20261229180417905](./assets/image-20261229180417905.png)
+
+<img src="./assets/image-20261229180939121.png" alt="image-20261229180939121" style="zoom:67%;" />
+
+
+
+### 二、实战篇
+
+
+
+
+
