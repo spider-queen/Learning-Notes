@@ -1429,6 +1429,65 @@ class Solution:
             r = r.next
         l.next = l.next.next    # 左指针的下一个结点就是倒数第n个结点
         return dummy.next
+    
+# ACM格式代码
+import sys
+input = sys.stdin.readline
+
+# 定义链表节点
+class ListNode:
+    def __init__(self, val = 0, next = None):
+        self.val = val
+        self.next = next
+        
+# 构建可能带环的链表
+def build_list(nums):
+    dummy = ListNode()
+    cur = dummy
+    
+    for x in nums:
+        cur.next = ListNode(x)
+        cur = cur.next
+    
+    return dummy.next
+
+# 删除链表的倒数第n个节点
+def removeNthFromEnd(head, n):
+    l = r = dummy = ListNode(next=head)     # 哨兵节点
+    
+    # 快指针先走n步
+    for _ in range(n):
+        r = r.next
+    
+    # 快慢指针同时移动，保持n步的距离
+    while r.next:   # 快指针到最后一个节点，此时慢指针到倒数第n+1个节点（待删除节点的前驱节点）
+        l = l.next
+        r = r.next
+        
+    # 删除倒数第n个节点
+    l.next = l.next.next
+    
+    return dummy.next
+
+# 输出链表
+def print_list(head):
+    vals = []
+    while head:
+        vals.append(str(head.val))
+        head = head.next
+    
+    print(*vals)
+
+def solve():
+    nums = list(map(int, input().split()))
+    n = int(input())
+    
+    head = build_list(nums)
+    head = removeNthFromEnd(head, n)
+    print_list(head)
+
+if __name__ == "__main__":
+    solve()
 ```
 
 ---
@@ -1453,7 +1512,7 @@ class Solution:
 #         self.next = next
 class Solution:
     def swapPairs(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        # 递归写法
+        # 迭代写法
         dummy = node0 = ListNode(next=head)  # 添加哨兵节点 
         node1 = head
         
@@ -1491,6 +1550,65 @@ class Solution:
         node2.next = node1                  # 2指向1
         
         return node2                        # 返回交换后的链表头结点
+    
+# ACM格式代码
+import sys
+input = sys.stdin.readline
+
+# 定义链表节点
+class ListNode:
+    def __init__(self, val = 0, next = None):
+        self.val = val
+        self.next = next
+        
+# 构建可能带环的链表
+def build_list(nums):
+    dummy = ListNode()
+    cur = dummy
+    
+    for x in nums:
+        cur.next = ListNode(x)
+        cur = cur.next
+    
+    return dummy.next
+
+# 两两交换链表节点
+def swapPairs(head):
+    dummy = node0 = ListNode(next=head) # 哨兵节点
+    node1 = head
+    
+    while node1 and node1.next:
+        node2 = node1.next
+        node3 = node2.next
+        
+        # 交换相邻节点
+        node0.next = node2
+        node2.next = node1
+        node1.next = node3
+        
+        # 更新指针，准备下一轮交换
+        node0 = node1
+        node1 = node3
+    return dummy.next
+
+# 输出链表
+def print_list(head):
+    vals = []
+    while head:
+        vals.append(str(head.val))
+        head = head.next
+    
+    print(*vals)
+
+def solve():
+    nums = list(map(int, input().split()))
+    
+    head = build_list(nums)
+    head = swapPairs(head)
+    print_list(head)
+
+if __name__ == "__main__":
+    solve()
 ```
 
 ---
@@ -1536,6 +1654,75 @@ class Solution:
             p0 = nxt
 
         return dummy.next 
+    
+# ACM格式代码
+import sys
+input = sys.stdin.readline
+
+# 定义链表节点
+class ListNode:
+    def __init__(self, val = 0, next = None):
+        self.val = val
+        self.next = next
+        
+# 构建可能带环的链表
+def build_list(nums):
+    dummy = ListNode()
+    cur = dummy
+    
+    for x in nums:
+        cur.next = ListNode(x)
+        cur = cur.next
+    
+    return dummy.next
+
+# K个一组反转链表
+def reverseKGroup(head, k):
+    n = 0
+    cur = head
+    while cur:
+        n += 1
+        cur = cur.next
+    
+    p0 = dummy = ListNode(next=head)    # 下一段待反转链表的前驱节点
+    cur = head
+    while n >= k:
+        n -= k
+        pre = None
+        
+        for _ in range(k):
+            tmp = cur.next
+            cur.next = pre
+            pre = cur
+            cur = tmp
+        
+        # 重新连接链表
+        nxt = p0.next           # 保存反转后的尾结点
+        p0.next.next = cur      # 尾结点连接下一组
+        p0.next = pre           # 前驱节点连接新的头节点
+        p0 = nxt                # 移动到下一组的前驱节点
+        
+    return dummy.next
+
+# 输出链表
+def print_list(head):
+    vals = []
+    while head:
+        vals.append(str(head.val))
+        head = head.next
+    
+    print(*vals)
+
+def solve():
+    n, k = map(int, input().split())
+    nums = list(map(int, input().split()))
+    
+    head = build_list(nums)
+    head = reverseKGroup(head, k)
+    print_list(head)
+
+if __name__ == "__main__":
+    solve()
 ```
 
 ---
@@ -1611,6 +1798,88 @@ class Solution:
             cur = cur.next
         
         return dic[head]
+
+# ACM格式代码
+import sys
+input = sys.stdin.readline
+
+# 定义链表节点
+class Node:
+    def __init__(self, val = 0, next = None, random = None):
+        self.val = val
+        self.next = next
+        self.random = random
+        
+# 构建可能带环的链表
+def build_list(nums):
+    n = len(nums)
+    nodes = [Node(val) for val, idx in nums]
+    
+    for i, (val, idx) in enumerate(nums):
+        if i + 1 < n:
+            nodes[i].next = nodes[i + 1]
+        if idx != -1:
+            nodes[i].random = nodes[idx]
+    
+    return nodes[0] if n else None
+
+def copyRandomList(head):
+    if not head:
+        return None
+    
+    # 1. 将复制节点插入原节点后面
+    cur = head
+    while cur:
+        cur.next = Node(cur.val, cur.next)
+        cur = cur.next.next
+    
+    # 2. 设置复制节点的 random 指针
+    cur = head
+    while cur:
+        if cur.random:
+            cur.next.random = cur.random.next
+        cur = cur.next.next
+    
+    # 3. 拆分链表，同时恢复原链表
+    new_head = head.next        # 新链表的头结点
+    cur = head
+    
+    while cur:
+        copy = cur.next
+        nxt = copy.next
+        
+        cur.next = nxt
+        if nxt:
+            copy.next = nxt.next
+        
+        cur = nxt
+    
+    return new_head
+    
+
+# 输出链表
+def print_list(head):
+    nodes = []
+    
+    while head:
+        nodes.append(head)
+        head = head.next
+        
+    # 建立节点到下标的映射
+    pos = {node: i for i, node in enumerate(nodes)}
+    for node in nodes:
+        print(node.val, pos.get(node.random, -1))
+
+def solve():
+    n = int(input())
+    nums = [list(map(int, input().split())) for _ in range(n)]
+    
+    head = build_list(nums)
+    new_head = copyRandomList(head)
+    print_list(new_head)
+
+if __name__ == "__main__":
+    solve()
 ```
 
 ---
